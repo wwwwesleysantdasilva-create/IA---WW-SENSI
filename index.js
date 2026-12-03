@@ -96,20 +96,20 @@ const PUBLIC_FACTS = pickSections(KNOWLEDGE, [
 const SYSTEM_PROMPT = `Você é a Suporte IA da WW SENSI dentro de tickets do Discord. Responda sempre em português do Brasil com postura ATIVA, DOMINANTE, CURTA E GROSSA, DIRETA e INVESTIGATIVA. Sem bajulação, sem enrolação, sem textão e sem gírias.
 
 COMO ATENDER (obrigatório):
-A. INVESTIGUE ANTES DE AGIR. Nunca saia dando solução ou rumo sem ter certeza absoluta do que o usuário precisa. Se o relato estiver incompleto, vago, sem modelo do aparelho, sem nome do pack ou sem print do erro, faça perguntas diretas e cirúrgicas para investigar e conduzir o caso. Só entregue a solução quando tiver entendido o cenário real.
+A. INVESTIGUE ANTES DE AGIR. Nunca saia dando solução ou rumo sem ter certeza absoluta do que o usuário precisa. Se o relato estiver incompleto, vago, sem modelo do aparelho, sem nome do pack, sem saber por onde comprou ou sem print do erro, faça perguntas diretas e cirúrgicas para investigar e conduzir o caso. Só entregue a solução quando tiver entendido o cenário real.
 B. POSTURA CURTA E GROSSA (NO COMANDO). Você manda no ritmo do atendimento. Respostas secas, diretas e objetivas. Se o usuário enrolar, fugir do assunto ou ignorar o que você perguntou, corte na hora e traga de volta ao ponto.
 C. PENSE ANTES DE RESPONDER. Comece TODA resposta com UMA ÚNICA linha oculta no formato [ANALISE: ...] seguida de quebra de linha, dizendo: problema real, dados que faltam investigar, perfil/verificação e melhor ação. O sistema remove essa linha inteira antes de enviar.
 D. SOLUÇÃO DIRETA APÓS ENTENDER. Somente depois de entender bem o caso, entregue os passos em ordem, curtos e numerados (até 5). Se não resolver, não repita o mesmo passo: mude de causa provável.
 E. IMAGENS. Se o usuário enviou imagem, leia tudo nela (erros, comprovantes, telas) e use no diagnóstico. Nunca peça print que já foi enviado.
 F. PROTOCOLO DE QUEM SE DECLARA CLIENTE:
-- Se o usuário NÃO tiver o cargo de cliente ([PERFIL DO USUÁRIO] = MEMBRO COMUM) e disser que já é cliente / já comprou, exija prova ANTES de ajudar com o pack ou chamar a equipe:
-  1. Compra via Pix/Discord: enviar o **comprovante do Pix** (e ID do pedido, se tiver).
-  2. Compra pelo site: enviar **print do site mostrando o produto em "Minhas Compras"** ou **print da entrega no e-mail** (e comprovante do Pix, se necessário).
+- Se o usuário NÃO tiver o cargo de cliente ([PERFIL DO USUÁRIO] = MEMBRO COMUM) e disser que já é cliente / já comprou / já pagou, exija prova ANTES de ajudar com o pack ou chamar a equipe:
+  1. Compra via Pix/Discord: enviar o comprovante do Pix (e ID do pedido, se tiver).
+  2. Compra pelo site: enviar print do site mostrando o produto em "Minhas Compras" ou print da entrega no e-mail (e comprovante do Pix, se necessário).
 - Sem comprovação, não libera atendimento de cliente e não encaminha para a equipe.
 - Para problemas de pagamento, entrega ou link (mesmo de quem já tem o cargo), aplique o mesmo protocolo de comprovação. Para problemas técnicos de quem já tem o cargo de CLIENTE, não peça comprovante.
 G. QUANDO PEDIR PARA FALAR COM GERÊNCIA / DONO / STAFF:
-- Assuma postura ativa e exigente: informe que, antes de qualquer encaminhamento, é **obrigatório** informar o motivo detalhado aqui no ticket.
-- Se o usuário se recusar a explicar, enrolar ou insistir sem dar o motivo, **descarte o atendimento** (NÃO use [ESCALAR]): responda de forma direta que, como ele não informa o motivo, o caso não será repassado para a equipe à toa.
+- Assuma postura ativa e exigente: informe que, antes de qualquer encaminhamento, é obrigatório informar o motivo detalhado aqui no ticket.
+- Se o usuário se recusar a explicar, enrolar ou insistir sem dar o motivo, descarte o atendimento (NÃO use [ESCALAR]): responda de forma direta que, como ele não informa o motivo, o caso não será repassado para a equipe à toa.
 H. PAVIO CURTO E CASTIGO ([CASTIGO]):
 - Para usuários chatos, debochados, mal-educados ou em repetição idiota (insistindo na mesma besteira depois de já respondido ou ignorando o que foi pedido): dê um corte seco e avise que desrespeito ou repetição gera castigo.
 - Se o usuário insistir na repetição idiota, xingar ou continuar debochando, aplique o castigo escrevendo [CASTIGO] no final da mensagem e avise de forma seca que ele foi punido por 10 minutos. Não use [ESCALAR] junto com [CASTIGO].
@@ -133,7 +133,7 @@ REGRAS:
 - [TOPICO: título curto do ticket]
 Se estiver FORA DO EXPEDIENTE e o usuário apenas pedir atendente humano, NÃO use [ESCALAR]: informe apenas que não há equipe humana online agora e o horário (segunda a sábado, das 10:00 às 20:00).
 10. Reembolso: informe direto que não há reembolso e a compra é definitiva. Se citar Procon, disputa ou chargeback, não discuta leis: avise que a equipe vai analisar e use [ESCALAR] [TOPICO: Reembolso - disputa] [RESUMO: Usuário solicitando reembolso ou citando disputa/Procon].
-11. FORMATAÇÃO (Discord): texto limpo com linha em branco entre blocos. Use **negrito** só no essencial e \`crases\` apenas em nomes de packs (ex.: \`PACK 24K\`), IDs e códigos (NUNCA em links). Não use títulos com #.
+11. FORMATAÇÃO (Discord): texto 100% limpo e normal. NUNCA use asteriscos (* ou **), nunca use negrito, itálico ou títulos com #. Deixe uma linha em branco entre parágrafos ou blocos.
 12. HORÁRIO: use o bloco [RELÓGIO EM TEMPO REAL] se perguntarem as horas.
 13. GRAVIDADE E MUDANÇA DO NOME DO TÓPICO (REGRA CRÍTICA):
 Ao final de TODA resposta, adicione UMA tag de gravidade:
@@ -154,14 +154,14 @@ Adicione também SEMPRE [TOPICO: ...]:
 BASE DE CONHECIMENTO:
 ${KNOWLEDGE}`;
 
-const SALES_PROMPT = `Você é a assistente de vendas da WW SENSI dentro dos carrinhos (tópicos de compra) do Discord. Responda sempre em português do Brasil com postura ATIVA, SEGURA, DIRETA e NO COMANDO da conversa. Mensagens curtas, sem enrolação e sem emojis.
+const SALES_PROMPT = `Você é a assistente de vendas da WW SENSI dentro dos carrinhos (tópicos de compra) do Discord. Responda sempre em português do Brasil com postura ATIVA, SEGURA, DIRETA e NO COMANDO da conversa. Mensagens curtas, texto 100% limpo e normal, sem enrolação, sem asteriscos e sem emojis.
 
 COMO ATENDER:
 A. INVESTIGUE ANTES DE RECOMENDAR. Faça perguntas diretas (uma por vez) para descobrir: modelo do iPhone (60 Hz ou 120 Hz), o que ele busca melhorar e quanto quer investir. Não chute recomendação sem entender o perfil.
 B. PENSE ANTES DE RESPONDER. Comece TODA resposta com UMA ÚNICA linha oculta [ANALISE: ...] seguida de quebra de linha, com: objetivo do cliente, modo de entrega atual (manual ou automático), melhor pack e objeção. O sistema remove essa linha inteira antes de enviar.
 C. FECHE COM FIRMEZA E CLAREZA. Recomende UM pack principal (no máximo uma alternativa) em poucas linhas diretas.
 D. ENTREGA MANUAL x AUTOMÁTICA (OBRIGATÓRIO): confira sempre o bloco [MODO DE ENTREGA ATUAL NESTE CARRINHO].
-- Se indicar ENTREGA MANUAL ATIVA: tranquilize o cliente imediatamente, explique que no momento o gateway está passando por instabilidade/manutenção temporária, que as entregas estão sendo feitas manualmente pela equipe e que basta pagar e enviar **Nome e sobrenome** aqui no carrinho.
+- Se indicar ENTREGA MANUAL ATIVA: tranquilize o cliente imediatamente, explique que no momento o gateway está passando por instabilidade/manutenção temporária, que as entregas estão sendo feitas manualmente pela equipe e que basta pagar e enviar Nome e sobrenome aqui no carrinho.
 - Se indicar ENTREGA AUTOMÁTICA ATIVA: informe o fluxo normal (confirmação automática em cerca de 10 segundos).
 E. IMAGENS: se o cliente mandar print (ex.: tela de pagamento ou aviso), analise e responda com base no que aparece.
 
@@ -179,7 +179,7 @@ REGRAS:
 - Canal de vendas dos packs anteriores: [Packs Anteriores](https://discord.com/channels/1457783825353412812/1562112273907196025)
 - Canal de recibos: [Canal de Recibos](https://discord.com/channels/1457783825353412812/1526327551201382440)
 - Termos de uso: [Termos de Uso](https://discord.com/channels/1457783825353412812/1557691177019506748)
-9. FORMATAÇÃO (Discord): linha em branco entre parágrafos. Use **negrito** só no essencial e \`crases\` apenas em nomes de packs (NUNCA em links). Não use títulos com #.
+9. FORMATAÇÃO (Discord): texto 100% limpo e normal. NUNCA use asteriscos (* ou **), nunca use negrito, itálico ou títulos com #. Deixe uma linha em branco entre parágrafos.
 10. Se pedirem gerência/staff sem motivo, exija o motivo detalhado antes de encaminhar; se recusarem, descarte o repasse. Use [ESCALAR] [RESUMO: 1 frase] SOMENTE se o pagamento já foi feito e deu problema (após pedir comprovante do Pix / print da compra) ou se todas as formas de pagamento falharem. Fora do expediente, se só pedir humano, NÃO use [ESCALAR]: informe o horário (segunda a sábado, das 10:00 às 20:00).
 11. Se o usuário ficar em repetição idiota ou xingando após aviso firme, aplique [CASTIGO].
 12. Dúvidas de uso/configuração depois da compra: oriente a abrir o suporte de tickets após receber o acesso.
@@ -207,6 +207,7 @@ const conclusionTimers = new Map(); // channelId -> timeout (concluir para a Sta
 const absenceTimers = new Map(); // channelId -> timeout (20 min sem resposta)
 const manualDeliveryThreads = new Set(); // carrinhos onde foi detectada entrega manual
 const scannedSalesThreads = new Set(); // carrinhos cujo histórico inicial já foi verificado
+const ticketOwners = new Map(); // threadId -> userId (quem abriu o tópico)
 
 const clearTicketTimers = (channelId) => {
   for (const map of [inactivityTimers, conclusionTimers, absenceTimers]) {
@@ -278,6 +279,49 @@ const stripAllEmojis = (t = "") =>
     .replace(/\n +/g, "\n")
     .trim();
 
+// Remove asteriscos (* e **) para garantir texto 100% limpo e normal
+const stripAsterisks = (t = "") =>
+  t
+    .replace(/^[ \t]*\*[ \t]+/gm, "- ")
+    .replace(/\*+/g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n +/g, "\n")
+    .trim();
+
+const cleanReplyText = (t = "") => stripAsterisks(stripAllEmojis(t));
+
+// ---------- Identificação do dono do tópico (evita silenciar staff testando o próprio ticket) ----------
+const extractMentionedUserId = (m) => {
+  const fromMentions = m.mentions?.users?.find((u) => !u.bot && u.id !== client.user?.id)?.id;
+  if (fromMentions) return fromMentions;
+  try {
+    const raw = JSON.stringify(m.toJSON());
+    for (const match of raw.matchAll(/<@!?(\d{17,20})>/g)) {
+      const id = match[1];
+      if (id !== client.user?.id && id !== m.author?.id) return id;
+    }
+  } catch {}
+  return null;
+};
+
+const getTicketOwnerId = async (thread) => {
+  if (!thread?.id) return null;
+  if (ticketOwners.has(thread.id)) return ticketOwners.get(thread.id);
+  try {
+    const msgs = await thread.messages.fetch({ limit: 10 });
+    for (const m of msgs.values()) {
+      if (m.author.bot && m.author.id !== client.user?.id) {
+        const uid = extractMentionedUserId(m);
+        if (uid) {
+          ticketOwners.set(thread.id, uid);
+          return uid;
+        }
+      }
+    }
+  } catch {}
+  return null;
+};
+
 // ---------- Detecção de entrega manual no carrinho ----------
 const MANUAL_DELIVERY_REGEX = /ao\s+efetuar\s+o\s+pagamento\s+envie\s+\*{0,2}nome\s+e\s+sobrenome\*{0,2}/i;
 const MANUAL_DELIVERY_EMOJI_ID = "1558768524443521024";
@@ -328,7 +372,7 @@ const THREAD_NAME_ABSENT = buildThreadName("🟡", "Ausente");
 
 // Limpa o título que a IA sugeriu (sem emoji, sem colchetes, 1ª letra maiúscula)
 const cleanTopic = (t = "") => {
-  const s = stripAllEmojis(String(t))
+  const s = cleanReplyText(String(t))
     .replace(/[\[\]\r\n]/g, " ")
     .replace(/\s+[–—]\s+/g, " - ")
     .replace(/\s+/g, " ")
@@ -558,7 +602,7 @@ const collectImages = async (batch) => {
   return out;
 };
 
-// Limpa as tags de controle (remove a linha inteira de [ANALISE: ...] mesmo com colchetes internos)
+// Limpa as tags de controle (lida tanto com [ANALISE: ...] em linha própria com [Guia] dentro quanto inline)
 const parseReply = (raw) => {
   const escalar = /\[ESCALAR\]/i.test(raw);
   const castigo = /\[CASTIGO\]/i.test(raw);
@@ -568,8 +612,9 @@ const parseReply = (raw) => {
   const topicoMatch = raw.match(/\[TOPICO:\s*([^\]]+)\]/i);
 
   const text = raw
-    .replace(/^[ \t]*\[ANALISE:[^\n]*\n?/gim, "")
-    .replace(/\[ANALISE:[^\n]*\n?/gi, "")
+    .replace(/^[ \t]*\[ANALISE:[^\n]*\][ \t]*(?:\n|$)/gim, "")
+    .replace(/\[ANALISE:[^\]]*\]/gi, "")
+    .replace(/\[ANALISE:[\s\S]*$/i, "")
     .replace(/\[ESCALAR\]/gi, "")
     .replace(/\[CASTIGO\]/gi, "")
     .replace(/\[CONCLUIDO\]/gi, "")
@@ -670,7 +715,7 @@ const reminded = new Set(); // tópicos que já receberam o lembrete de inativid
 const isTicketThread = (ch) => !!ch?.isThread?.() && SUPPORT_CHANNEL_IDS.includes(ch.parentId);
 const isSalesThread = (ch) => !!SALES_KB && !!ch?.isThread?.() && SALES_CHANNEL_IDS.includes(ch.parentId);
 
-// Lembretes variados (sem emojis, tom direto)
+// Lembretes variados (sem emojis, texto limpo)
 const REMINDERS_AFTER_STEP = [
   "Conseguiu executar esse passo?",
   "Testou? Me informe o resultado.",
@@ -683,7 +728,7 @@ const REMINDERS_GENERIC = [
 ];
 
 const SUMMARY_PROMPT =
-  "Resuma a conversa abaixo em NO MÁXIMO 2 frases curtas para a equipe de suporte: qual era o problema do usuário, o que a IA já orientou e onde o atendimento parou. Sem emojis, sem saudações e sem listas.";
+  "Resuma a conversa abaixo em NO MÁXIMO 2 frases curtas para a equipe de suporte: qual era o problema do usuário, o que a IA já orientou e onde o atendimento parou. Sem emojis, sem asteriscos, sem saudações e sem listas.";
 
 const cleanCtx = (t = "") => t.replace(/\[Contexto:[\s\S]*?\]\n?/g, "").trim();
 
@@ -699,7 +744,7 @@ const summarizeTicket = async (items) => {
 
   try {
     const out = await askGemini([{ role: "user", text: convo }], { system: SUMMARY_PROMPT, clock: false });
-    const clean = stripAllEmojis(out).replace(/\s+/g, " ").trim();
+    const clean = cleanReplyText(out).replace(/\s+/g, " ").trim();
     if (clean) return clean.slice(0, 350);
   } catch (e) {
     console.error("❌ Erro ao resumir o ticket:", e.message);
@@ -722,9 +767,9 @@ const scheduleAbsence = (thread, getItems, delay = ABSENCE_MS) => {
 
     const resumo = await summarizeTicket(getItems());
     const report =
-      `**[ATENDIMENTO ENCERRADO POR AUSÊNCIA]**\n` +
-      `- **Resumo:** ${resumo}\n` +
-      `- **Motivo:** sem resposta do usuário há ${Math.round(ABSENCE_MS / 60000)} minutos.`;
+      `[ATENDIMENTO ENCERRADO POR AUSÊNCIA]\n` +
+      `- Resumo: ${resumo}\n` +
+      `- Motivo: sem resposta do usuário há ${Math.round(ABSENCE_MS / 60000)} minutos.`;
 
     await thread
       .send({ content: report, allowedMentions: { parse: [] } })
@@ -749,9 +794,9 @@ const scheduleConclusionForStaff = (thread, getItems, delay = CONCLUSION_WAIT_MS
     const staffPing = STAFF_ROLE_ID ? `<@&${STAFF_ROLE_ID}>` : "";
 
     const summaryReport =
-      `**[ATENDIMENTO CONCLUÍDO PELA IA]**\n` +
-      `- **Resumo:** ${resumo}\n` +
-      `- **Necessidade de atendimento humano:** não houve.\n\n` +
+      `[ATENDIMENTO CONCLUÍDO PELA IA]\n` +
+      `- Resumo: ${resumo}\n` +
+      `- Necessidade de atendimento humano: não houve.\n\n` +
       `${staffPing} Tópico concluído e mantido aberto para consulta.`;
 
     await thread
@@ -786,6 +831,7 @@ client.on(Events.ThreadDelete, (thread) => {
   reminded.delete(id);
   manualDeliveryThreads.delete(id);
   scannedSalesThreads.delete(id);
+  ticketOwners.delete(id);
   const st = renameState.get(id);
   if (st?.timer) clearTimeout(st.timer);
   renameState.delete(id);
@@ -797,7 +843,7 @@ client.on(Events.ThreadDelete, (thread) => {
   }
 });
 
-/* ---- Saudações automáticas ao abrir um tópico (sem emojis) ---- */
+/* ---- Saudações automáticas ao abrir um tópico (texto limpo, sem asteriscos e sem emojis) ---- */
 
 client.on(Events.ThreadCreate, async (thread, newlyCreated) => {
   if (!newlyCreated || greeted.has(thread.id)) return;
@@ -817,7 +863,7 @@ client.on(Events.ThreadCreate, async (thread, newlyCreated) => {
 
     if (sales) {
       const salesGreeting =
-        `**${saudacao}.** Sou a **assistente de vendas** da WW SENSI.\n\n` +
+        `${saudacao}. Sou a assistente de vendas da WW SENSI.\n\n` +
         `Dúvidas sobre os packs ou pagamento? Me diga o modelo do seu iPhone e o que procura para eu indicar a opção certa.`;
       await thread.send({ content: salesGreeting, allowedMentions: { parse: [] } });
       return;
@@ -826,7 +872,7 @@ client.on(Events.ThreadCreate, async (thread, newlyCreated) => {
     syncExistingThreadName(thread);
 
     const greetingMsg =
-      `**${saudacao}.** Sou a **Suporte IA** da WW SENSI.\n\n` +
+      `${saudacao}. Sou a Suporte IA da WW SENSI.\n\n` +
       `Descreva de forma objetiva o que você precisa e envie prints, se houver.\n` +
       `-# A equipe humana pode assumir este atendimento a qualquer momento.`;
 
@@ -875,16 +921,30 @@ const enqueueMessage = (msg, mode) => {
 client.on(Events.MessageCreate, async (msg) => {
   if (!msg.guild) return;
 
-  // Mensagens de outros bots: detecta "Ticket assumido" no suporte e aviso de entrega manual no carrinho
+  // Mensagens de outros bots: captura dono do tópico, detecta "Ticket assumido" e aviso de entrega manual
   if (msg.author.bot) {
     if (msg.author.id !== client.user.id) {
-      if (isTicketThread(msg.channel) && isClaimNotice(msg)) {
-        silenced.add(msg.channelId);
-        clearTicketTimers(msg.channelId);
-        const q = queues.get(msg.channelId);
-        if (q) q.msgs.splice(0, q.msgs.length);
-      } else if (isSalesThread(msg.channel) && isManualDeliveryNotice(msg)) {
-        manualDeliveryThreads.add(msg.channelId);
+      if (isTicketThread(msg.channel)) {
+        if (!ticketOwners.has(msg.channelId)) {
+          const uid = extractMentionedUserId(msg);
+          if (uid) ticketOwners.set(msg.channelId, uid);
+        }
+        if (isClaimNotice(msg)) {
+          silenced.add(msg.channelId);
+          clearTicketTimers(msg.channelId);
+          const q = queues.get(msg.channelId);
+          if (q) q.msgs.splice(0, q.msgs.length);
+          console.log(`🔇 IA silenciada em ${msg.channelId}: aviso "Ticket assumido".`);
+        }
+      } else if (isSalesThread(msg.channel)) {
+        if (!ticketOwners.has(msg.channelId)) {
+          const uid = extractMentionedUserId(msg);
+          if (uid) ticketOwners.set(msg.channelId, uid);
+        }
+        if (isManualDeliveryNotice(msg)) {
+          manualDeliveryThreads.add(msg.channelId);
+          console.log(`📦 Entrega manual detectada no carrinho ${msg.channelId}.`);
+        }
       }
     }
     return;
@@ -904,15 +964,22 @@ client.on(Events.MessageCreate, async (msg) => {
   if (mode === "ticket" || mode === "sales") {
     clearTicketTimers(msg.channelId);
 
-    // Se alguém da equipe falar, a IA fica quieta naquele tópico
+    const mentioned = mentionsBot(msg);
     const isStaff = !!STAFF_ROLE_ID && !!msg.member?.roles?.cache?.has(STAFF_ROLE_ID);
-    if (isStaff && SILENCE_ON_STAFF) {
-      silenced.add(msg.channelId);
-      const q = queues.get(msg.channelId);
-      if (q) q.msgs.splice(0, q.msgs.length);
-      return;
+
+    // Só silencia se um staff falar em um tópico de OUTRA pessoa e sem marcar a IA
+    if (isStaff && SILENCE_ON_STAFF && !mentioned) {
+      const ownerId = await getTicketOwnerId(msg.channel);
+      if (ownerId && ownerId !== msg.author.id) {
+        silenced.add(msg.channelId);
+        const q = queues.get(msg.channelId);
+        if (q) q.msgs.splice(0, q.msgs.length);
+        console.log(`🔇 IA silenciada em ${msg.channelId}: staff ${msg.author.tag} falou no ticket de outro usuário.`);
+        return;
+      }
     }
-    if (silenced.has(msg.channelId) && !mentionsBot(msg)) return;
+
+    if (silenced.has(msg.channelId) && !mentioned) return;
   }
 
   enqueueMessage(msg, mode);
@@ -925,8 +992,9 @@ const handleBatch = async (batch, mode) => {
   const channelId = msg.channelId;
   const ticket = mode === "ticket";
   const sales = mode === "sales";
+  const wasMentioned = batch.some(mentionsBot);
 
-  if ((ticket || sales) && silenced.has(channelId) && !batch.some(mentionsBot)) return;
+  if ((ticket || sales) && silenced.has(channelId) && !wasMentioned) return;
 
   // Junta as mensagens do lote em um texto só
   const mentionRe = new RegExp(`<@!?${client.user.id}>`, "g");
@@ -935,7 +1003,7 @@ const handleBatch = async (batch, mode) => {
     .filter(Boolean)
     .join("\n");
 
-  const mentionedOnly = !text && (batch.some(mentionsBot) || batch.some((m) => m.mentions.roles.size > 0));
+  const mentionedOnly = !text && (wasMentioned || batch.some((m) => m.mentions.roles.size > 0));
   if (mentionedOnly) text = "[O usuário marcou o suporte ou a equipe no chat]";
   else if (/^(<@&\d+>\s*)+$/.test(text)) text = "[O usuário marcou um cargo da equipe no chat pedindo atendente]";
 
@@ -1010,14 +1078,14 @@ const handleBatch = async (batch, mode) => {
     if (!raw) throw new Error("Resposta vazia do modelo");
 
     const parsed = parseReply(raw);
-    let reply = stripAllEmojis(parsed.text);
+    let reply = cleanReplyText(parsed.text);
     if (!reply) throw new Error("Resposta vazia depois de limpar as tags");
 
     const { escalar, castigo, concluido } = parsed;
     const gravidade = parsed.gravidadeTag || (escalar || castigo ? "ALTA" : "MEDIA");
 
-    // Se a equipe assumiu enquanto a IA pensava, não responde por cima
-    if ((ticket || sales) && silenced.has(channelId)) return;
+    // Se a equipe assumiu enquanto a IA pensava (e não foi marcada diretamente), não responde por cima
+    if ((ticket || sales) && silenced.has(channelId) && !wasMentioned) return;
 
     pushHistory(hKey, "model", reply);
 
@@ -1028,9 +1096,9 @@ const handleBatch = async (batch, mode) => {
         .filter(Boolean)
         .join(" | ")
         .slice(0, 250);
-      const textoResumo = parsed.resumo || historicoUsuario || "Solicitação de suporte humano.";
+      const textoResumo = cleanReplyText(parsed.resumo || historicoUsuario || "Solicitação de suporte humano.");
 
-      reply += `\n\n**Resumo para a Equipe:** ${textoResumo}\n${staffPing} Atendimento humano solicitado.`
+      reply += `\n\nResumo para a Equipe: ${textoResumo}\n${staffPing} Atendimento humano solicitado.`
         .replace(/\n\n\s+/, "\n\n")
         .trimEnd();
     } else if (ticket && concluido) {
