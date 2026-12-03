@@ -3,6 +3,9 @@ import { readFileSync, existsSync } from "node:fs";
 
 /* ================= CONFIG (variáveis de ambiente) ================= */
 
+// Versão do bot (anote aqui a cada atualização)
+const BOT_VERSION = "v2.2";
+
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -471,7 +474,7 @@ const askGemini = async (items, opts = {}, tries = 0) => {
           ...(m.images || []).map((im) => ({ inline_data: { mime_type: im.mime, data: im.data } }))
         ]
       })),
-      generationConfig: { temperature: 0.55, topP: 0.95, maxOutputTokens: 2500 }
+      generationConfig: { temperature: 0.55, topP: 0.95, maxOutputTokens: 4096 }
     })
   });
 
@@ -531,17 +534,25 @@ const stripAnalysis = (raw = "") => {
     if (!skipping && /\[ANALISE:/i.test(line)) {
       skipping = true;
       depth = 0;
+      line.slice(0, line.search(/\[ANALISE:/i)).trim() && out.push(line.slice(0, line.search(/\[ANALISE:/i)));
     } else if (skipping && line.trim() === "") {
       skipping = false; // linha em branco encerra a análise
       continue;
     }
 
     if (skipping) {
-      for (const ch of line) {
+      const start = /\[ANALISE:/i.test(line) ? line.search(/\[ANALISE:/i) : 0;
+      for (let i = start; i < line.length; i++) {
+        const ch = line[i];
         if (ch === "[") depth += 1;
         else if (ch === "]") depth -= 1;
+        if (depth <= 0) {
+          skipping = false;
+          const rest = line.slice(i + 1).trim(); // resposta escrita na mesma linha, depois da análise
+          if (rest) out.push(rest);
+          break;
+        }
       }
-      if (depth <= 0) skipping = false;
       continue;
     }
     out.push(line);
@@ -638,7 +649,7 @@ const mentionsBot = (m) => m.mentions.has(client.user, { ignoreEveryone: true, i
 client.once(Events.ClientReady, async (c) => {
   const s = getBrazilScheduleStatus();
   console.log(
-    `🤖 Assistente online como ${c.user.tag} | modelo: ${activeModel} | Brasília: ${s.timeStr} | vendas: ${
+    `🤖 Assistente ${BOT_VERSION} online como ${c.user.tag} | modelo: ${activeModel} | Brasília: ${s.timeStr} | vendas: ${
       SALES_KB ? "ligada" : "desligada"
     }`
   );
@@ -1045,12 +1056,28 @@ const handleBatch = async (batch, mode) => {
       i === arr.length - 1 && images.length ? { ...it, images } : it
     );
 
-    const raw = await askGemini(itemsForCall, { system: sales ? SALES_PROMPT : SYSTEM_PROMPT, extra });
-    if (!raw) throw new Error("Resposta vazia do modelo");
+    const callOpts = { system: sales ? SALES_PROMPT : SYSTEM_PROMPT, extra };
+    let raw = await askGemini(itemsForCall, callOpts);
+    let parsed = raw ? parseReply(raw) : null;
+    let reply = parsed ? sanitizeOutput(stripEmojis(parsed.text)) : "";
 
-    const parsed = parseReply(raw);
-    let reply = sanitizeOutput(stripEmojis(parsed.text));
-    if (!reply) throw new Error("Resposta vazia depois de limpar as tags");
+    if (!reply) {
+      // Resposta vazia ou só com tags: registra o texto bruto e tenta mais uma vez
+      console.warn("⚠️ Resposta sem texto útil. Bruto:", JSON.stringify((raw || "").slice(0, 600)));
+      raw = await askGemini(itemsForCall, {
+        ...callOpts,
+        extra:
+          extra +
+          "\n\n[AVISO]\n- Sua resposta anterior veio sem texto para o usuário. Escreva a linha [ANALISE: ...] e, DEPOIS, em linhas seguintes, a mensagem completa ao usuário, antes das tags finais."
+      });
+      if (!raw) throw new Error("Resposta vazia do modelo");
+      parsed = parseReply(raw);
+      reply = sanitizeOutput(stripEmojis(parsed.text));
+      if (!reply) {
+        console.warn("⚠️ Segunda tentativa também vazia. Bruto:", JSON.stringify(raw.slice(0, 600)));
+        throw new Error("Resposta vazia depois de limpar as tags");
+      }
+    }
 
     const { escalar, concluido, castigo } = parsed;
     const gravidade = parsed.gravidadeTag || (escalar ? "ALTA" : "MEDIA");
